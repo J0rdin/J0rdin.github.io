@@ -9,6 +9,7 @@
 
   const J = (window.J = {});
   J.base = base;
+  J._t0 = performance.now();
 
   /** Resolve an image path stored in site.js */
   J.img = function (p) {
@@ -200,9 +201,12 @@
     const loader = document.querySelector(".loader");
     const bar = loader && loader.querySelector(".loader-bar i");
     if (bar) bar.style.width = "100%";
+    if (J._loaded) return; J._loaded = true;
+    // let the logo finish filling (~1.5s) before revealing the page
+    const wait = loader && !J.reduced ? Math.max(350, 1650 - (performance.now() - J._t0)) : 0;
     setTimeout(() => {
       if (loader) loader.classList.add("done");
       document.body.classList.add("is-ready");
-    }, loader && !J.reduced ? 450 : 0);
+    }, wait);
   };
 })();
