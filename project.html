@@ -1,4 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#a8171b"><title>Project — Jordin Johns</title><link rel="stylesheet" href="assets/css/styles.css"></head>
-<body><div class="noise"></div><div class="scroll-progress" id="scrollProgress"></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">JJ</span><span>JORDIN<span class="brand-light">JOHNS</span></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button><nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="index.html#about">About</a><a class="active" href="projects.html">My Works</a><a href="index.html#profile">Profile</a><a class="nav-contact" href="index.html#contact">Contact <span>↗</span></a></nav></header>
-<main class="detail-page"><a class="back-link" href="projects.html">← BACK TO ALL PROJECTS</a><section class="detail-hero"><div class="section-kicker"><span id="detailCategory">PROJECT / PORTFOLIO</span><span id="detailIndex">01 / 09</span></div><p class="eyebrow" id="detailType">3D GAME ART</p><h1 id="detailTitle">PROJECT<br><em>DETAILS.</em></h1><p class="detail-intro" id="detailIntro"></p><div class="detail-meta" id="detailMeta"></div></section><section class="detail-gallery" id="detailGallery"></section><section class="detail-bottom"><div><p class="eyebrow">PROJECT NOTES</p><h2>MADE WITH<br><em>PURPOSE.</em></h2></div><p id="detailDescription"></p><a class="button button-dark" id="nextProject" href="projects.html">Explore more work <span>↗</span></a></section><div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button><button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button><img id="lightboxImage" alt=""><button class="lightbox-next" id="lightboxNext" aria-label="Next image">→</button><p id="lightboxCaption"></p></div></main><footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">JJ</span><span>JORDIN<span class="brand-light">JOHNS</span></span></a><span>© 2026 JORDIN JOHNS · GAME ARTIST</span><div><a href="https://www.linkedin.com/in/jordin-johns2005" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="mailto:jordin.jain@gmail.com">EMAIL ↗</a></div></footer><script src="assets/js/project-data.js"></script><script src="assets/js/project-detail.js"></script><script src="assets/js/main.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Project — Jordin Johns</title>
+  <meta name="description" content="Project case study by Jordin Johns, 3D game artist.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="Home">
+        <span class="brand-mark" data-bind="shortName">JJ</span>
+        <span><span data-bind="name">Jordin Johns</span><small data-bind="role">Game Artist</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#about" data-scramble>About</a>
+        <a href="index.html#work" class="active" data-scramble>Work</a>
+        <a href="animation.html" data-scramble>Motion</a>
+        <a href="index.html#expertise" data-scramble>Expertise</a>
+        <a href="index.html#journey" data-scramble>Journey</a>
+      </nav>
+      <a href="index.html#contact" class="btn btn-primary btn-sm" data-magnetic>Let's talk</a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <a href="index.html#about"><small>01</small>About</a>
+      <a href="index.html#work"><small>02</small>Work</a>
+      <a href="animation.html"><small>03</small>Motion</a>
+      <a href="index.html#expertise"><small>04</small>Expertise</a>
+      <a href="index.html#journey"><small>05</small>Journey</a>
+      <a href="index.html#contact"><small>06</small>Contact</a>
+    </nav>
+    <div class="mobile-menu-foot"><span class="mono" data-bind="location"></span></div>
+  </div>
+
+  <main id="main">
+    <section class="p-hero">
+      <div class="container">
+        <a href="index.html#work" class="back">← All projects</a>
+        <div class="eyebrow mono reveal" id="p-type"></div>
+        <h1 class="p-title" id="p-title"></h1>
+        <dl class="p-meta reveal" id="p-meta"></dl>
+      </div>
+    </section>
+    <div class="p-cover reveal"><img id="p-cover" alt=""></div>
+    <section class="section">
+      <div class="container p-body">
+        <div><div class="eyebrow mono reveal">Overview</div><p class="lead reveal" id="p-intro"></p></div>
+        <div class="desc reveal" id="p-desc"></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="eyebrow mono reveal">Gallery</div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+    <a class="next-project" id="next" href="#"><div class="container"><span class="mono">Next project →</span><h2 id="next-title"></h2></div></a>
+    <div class="next-thumb" id="next-thumb"><img alt=""></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© <span class="year"></span> <span data-bind="name">Jordin Johns</span></span>
+      <a href="#" class="to-top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lb-top"><span class="mono" id="lb-count"></span><button class="lb-btn" id="lb-close" aria-label="Close"></button></div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="lb-bottom"><button class="lb-btn" id="lb-prev" aria-label="Previous"></button><span id="lb-cap" style="text-align:center"></span><button class="lb-btn" id="lb-next" aria-label="Next"></button></div>
+  </div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/project.js"></script>
+</body>
+</html>

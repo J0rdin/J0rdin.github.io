@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin — Portfolio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <section class="login" id="login">
+    <form class="login-card" id="login-form">
+      <div class="brand"><span class="brand-mark">JJ</span><span>Portfolio admin<small>Owner access only</small></span></div>
+      <p class="muted">Sign in with a GitHub <b>fine‑grained personal access token</b> that has <b>Contents: Read and write</b> access to your site repository. Only the repository owner's token is accepted.</p>
+      <label class="a-field"><span>GitHub token</span><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+      <label class="check"><input type="checkbox" id="remember"> Remember on this device</label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="login-err" id="login-err" role="alert"></p>
+      <details class="help">
+        <summary>How do I get a token?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine‑grained tokens → Generate new token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b> → your <code>*.github.io</code> repo.</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+          <li>Generate, copy it, and paste it here. Keep it secret.</li>
+        </ol>
+      </details>
+      <button type="button" class="btn btn-ghost btn-sm" id="local-mode" hidden>Local preview mode (no GitHub)</button>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="brand"><span class="brand-mark">JJ</span><span>Admin<small id="who"></small></span></div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="projects" class="on">Projects</button>
+        <button data-tab="animations">Animations</button>
+        <button data-tab="profile">Profile & hero</button>
+        <button data-tab="about">Stats</button>
+        <button data-tab="skills">Skills & tools</button>
+        <button data-tab="journey">Experience & education</button>
+        <button data-tab="categories">Categories</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+      <div class="side-foot">
+        <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="bar">
+        <button class="menu-btn" id="menu-btn" aria-label="Sections">☰</button>
+        <h1 id="tab-title">Projects</h1>
+        <span class="dirty" id="dirty" hidden>Unsaved changes</span>
+        <button class="btn btn-primary btn-sm" id="save" disabled>Publish changes</button>
+      </header>
+      <div class="panel" id="panel"></div>
+    </main>
+  </div>
+
+  <!-- Project editor -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer-head"><h2 id="drawer-title">Edit project</h2><button class="btn btn-primary btn-sm" id="drawer-done">Done</button></header>
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="busy" hidden><div class="spinner"></div><p id="busy-msg">Publishing…</p></div>
+
+  <script src="../assets/js/core.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

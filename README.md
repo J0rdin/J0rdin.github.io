@@ -1,49 +1,64 @@
-# Jordin Johns — Game Artist Portfolio
+# Jordin Johns — Portfolio
 
-A responsive, multi-page portfolio website built with HTML, CSS and vanilla JavaScript. Designed around a bold red / black / white editorial identity inspired by the visual reference shared in the project brief.
+A fast static site for GitHub Pages: plain HTML, CSS and JavaScript, with no build step. All content lives in **`data/site.js`** and you edit it from the **admin panel** at `/admin/`.
 
-## Pages
-- `index.html` — Home, About, Profile, selected work, experience and Contact
-- `projects.html` — searchable-by-category project archive with filters
-- `project.html?id=...` — reusable project case-study page with image lightbox
+## Structure
 
-## Projects included
-1. Interior Level Environment
-2. Stylized Prop Collection
-3. Yamaha FZ-X
-4. IMPALE
-5. 2D Character Design & Illustration
-6. 3D Sculpting Studies
-7. Motorcycle Game HUD
-8. BMW 5 Series G60
-9. Modular Church Environment
+```
+index.html            Home: hero, about, work grid with filters, expertise, journey, contact
+project.html          Case-study page (project.html?id=church)
+animation.html        Motion page: animation player (frame step, slow-mo, scrub, mirror)
+animation/            Your animation videos (MP4)
+projects.html         Redirects old links to index.html#work
+data/site.js        ALL content: profile, stats, skills, projects…
+assets/css/site.css   Styles
+assets/js/core.js     Shared helpers and animations
+assets/js/home.js     Homepage rendering and the interactive hero
+assets/js/project.js  Project page, gallery and lightbox
+assets/js/motion.js   Motion page player
+assets/images/        Your images (keep the existing ones)
+admin/                Admin panel (owner only)
+tools/serve.ps1       Local preview server
+```
 
-## Run locally
-No build tools or package installation are required.
-- Open `index.html` directly in a browser, or
-- Run a local server from this folder: `python -m http.server 8000`
-- Visit `http://localhost:8000`
+## Publishing changes
 
-## Deploy to GitHub Pages
-1. Create a new GitHub repository.
-2. Upload the contents of this folder (keep `index.html` at the repository root).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then Save.
-6. GitHub Pages will publish the site at the repository URL.
+This folder is a git copy of https://github.com/j0rdin/j0rdin.github.io. Content edits are easiest in the **admin panel**, which publishes straight to GitHub. For code or design changes made in this folder, run:
 
-## Personal details currently used
-- Name: Jordin Johns
-- Role: Game Artist / Designer
-- Education: B.Des — Interactive Game Art Design and Development, Jain Deemed-to-be University, Kochi (expected 2027)
-- Email: jordin.jain@gmail.com
-- LinkedIn: https://www.linkedin.com/in/jordin-johns2005
-- Location: Kerala, India
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
 
-## Before publishing
-- Add a personal headshot if you want a real profile photo. The current hero uses your supplied character artwork and labels it as artwork, not as a photo of you.
-- Add any Instagram / ArtStation / Behance URLs you want linked.
-- Review the project descriptions and replace any wording you want to make more specific.
-- Add final beauty renders for the BMW and any projects where you have higher-quality final images.
-- The contact form opens the visitor's email app using a `mailto:` link; it does not store form submissions on a server.
-- Google Fonts are loaded from Google Fonts. System font fallbacks are included.
+GitHub Pages redeploys in about a minute. The old pages in `projects/` (Flipside, Impale, Project DN, Bike Ride Simulator) are from an earlier version of the site and still use `styles.css` and `script.js`, so keep those two files while those pages exist.
+
+## Admin panel: https://j0rdin.github.io/admin/
+
+The admin page is public, but it can only make changes with a GitHub token that has write access to this repo. It also checks that the token belongs to **j0rdin**, so nobody else can sign in.
+
+**Create your token (one time):**
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token.
+2. Repository access: **Only select repositories** → `j0rdin.github.io`.
+3. Permissions → Repository permissions → **Contents: Read and write**.
+4. Copy the token and paste it on the admin sign-in page. Tick "Remember on this device" only on your own devices.
+
+**What you can do:**
+- Add, edit, reorder, feature, hide (draft) or delete projects.
+- Add, replace, reorder or hide animation videos (MP4, under 50 MB) on the Animations tab.
+- Upload gallery images by drag and drop. They're converted to WebP and resized automatically.
+- Edit your hero, about text, stats, skills, tools, experience, education, social links, categories, accent colour and contact form endpoint.
+- Click **Publish changes** (or press Ctrl+S). Each publish is a git commit, so you can always roll back on GitHub.
+
+If a token leaks, revoke it on GitHub right away and create a new one.
+
+## Preview locally
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+Then open http://localhost:5500 — or just double-click `index.html`. Locally, images load from the live site, and the admin panel has a "Local preview mode" that downloads `site.js` instead of publishing.
+
+## Contact form
+
+By default the form opens the visitor's email app. To receive messages directly, create a free form at https://formspree.io and paste its endpoint into **Admin → Settings → Contact form**.

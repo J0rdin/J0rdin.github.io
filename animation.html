@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motion — Jordin Johns</title>
+  <meta name="description" content="Character animation by Jordin Johns: walk, run, jump and combat cycles for games, with a frame-by-frame player.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="Motion — Jordin Johns">
+  <meta property="og:description" content="Character animation for games, frame by frame.">
+  <meta property="og:url" content="https://j0rdin.github.io/animation.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand" aria-label="Home">
+        <span class="brand-mark" data-bind="shortName">JJ</span>
+        <span><span data-bind="name">Jordin Johns</span><small data-bind="role">Game Artist</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#about" data-scramble>About</a>
+        <a href="index.html#work" data-scramble>Work</a>
+        <a href="animation.html" class="active" data-scramble aria-current="page">Motion</a>
+        <a href="index.html#expertise" data-scramble>Expertise</a>
+        <a href="index.html#journey" data-scramble>Journey</a>
+      </nav>
+      <a href="index.html#contact" class="btn btn-primary btn-sm" data-magnetic>Let's talk</a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <a href="index.html#about"><small>01</small>About</a>
+      <a href="index.html#work"><small>02</small>Work</a>
+      <a href="animation.html"><small>03</small>Motion</a>
+      <a href="index.html#expertise"><small>04</small>Expertise</a>
+      <a href="index.html#journey"><small>05</small>Journey</a>
+      <a href="index.html#contact"><small>06</small>Contact</a>
+    </nav>
+    <div class="mobile-menu-foot"><span class="mono" data-bind="location"></span></div>
+  </div>
+
+  <main id="main">
+    <section class="m-hero">
+      <div class="container">
+        <a href="index.html" class="back">← Home</a>
+        <div class="eyebrow mono reveal">Animation</div>
+        <h1 class="p-title" id="m-title">Motion studies.</h1>
+        <div class="m-hero-row">
+          <p class="reveal" id="m-intro"></p>
+          <div class="m-count reveal" style="--d:.1s"><span id="m-count">00</span><small>Clips in the reel</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="container studio">
+        <div class="reveal">
+          <div class="player" id="player">
+            <div class="stage paused" id="stage" aria-label="Animation player">
+              <video id="video" muted playsinline loop preload="auto"></video>
+              <div class="stage-badge"><span id="badge-cat"></span><span class="live" id="badge-speed">1×</span></div>
+              <div class="big-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+            <div class="controls">
+              <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="track"><div class="fill" id="fill"></div></div>
+                <div class="ticks" id="ticks"></div>
+                <div class="knob" id="knob"></div>
+              </div>
+              <div class="ctl-row">
+                <button class="cbtn primary" id="b-play" aria-label="Play / pause"></button>
+                <button class="cbtn" id="b-prev" aria-label="Previous frame" title="Previous frame (,)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                <button class="cbtn" id="b-next" aria-label="Next frame" title="Next frame (.)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+                <span class="frame-read" id="frame-read">F <b>001</b> / 000</span>
+                <span class="spacer"></span>
+                <div class="seg" role="group" aria-label="Playback speed" id="speeds">
+                  <button class="cbtn" data-speed="0.25">¼×</button>
+                  <button class="cbtn" data-speed="0.5">½×</button>
+                  <button class="cbtn on" data-speed="1">1×</button>
+                </div>
+                <button class="cbtn on" id="b-loop" aria-pressed="true" title="Loop (L)">Loop</button>
+                <button class="cbtn" id="b-mirror" aria-pressed="false" title="Mirror (M)">Mirror</button>
+                <button class="cbtn" id="b-full" aria-label="Fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+              </div>
+              <div class="filmstrip-label mono"><span>Filmstrip: drag to scrub</span><span id="strip-time">0.00s</span></div>
+              <div class="filmstrip" id="filmstrip" aria-hidden="true"><div class="head" id="strip-head"></div></div>
+            </div>
+          </div>
+          <div class="kbd-help"><span><kbd>Space</kbd> play</span><span><kbd>,</kbd> <kbd>.</kbd> frame step</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</span><span><kbd>M</kbd> mirror</span><span><kbd>F</kbd> fullscreen</span></div>
+        </div>
+
+        <aside class="reveal" style="--d:.1s">
+          <div class="clip-info">
+            <span class="mono accent" id="clip-num"></span>
+            <h2 id="clip-title"></h2>
+            <p id="clip-desc"></p>
+            <div class="tags" id="clip-tags"></div>
+          </div>
+          <div class="playlist" id="playlist" role="list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="process-sec" style="background:var(--bg-2)">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow mono reveal">Workflow</div>
+            <h2 class="h2" id="process-title" data-split>The process.</h2>
+          </div>
+          <p class="muted reveal" style="max-width:360px;margin:0">How each clip goes from idea to final motion. Click a step, or let it play through.</p>
+        </div>
+        <div class="process reveal" id="process">
+          <div class="steps" id="steps" role="tablist" aria-label="Animation process"></div>
+          <div class="step-panel" id="step-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learn-sec">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow mono reveal">Takeaways</div>
+            <h2 class="h2" id="learn-title" data-split>What I learned.</h2>
+          </div>
+        </div>
+        <div class="learn-grid" id="learnings"></div>
+        <div class="rig-card reveal" id="rig-card" hidden></div>
+      </div>
+    </section>
+
+    <a class="next-project" href="index.html#contact"><div class="container"><span class="mono">Need motion for your game? →</span><h2>Let's talk.</h2></div></a>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© <span class="year"></span> <span data-bind="name">Jordin Johns</span></span>
+      <a href="#" class="to-top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body>
+</html>
