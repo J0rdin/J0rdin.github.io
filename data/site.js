@@ -188,9 +188,33 @@ window.SITE_DATA = {
       "year": "",
       "featured": false,
       "tools": ["Game UI Design", "HUD Design", "Visual Communication"],
-      "summary": "Adventure-inspired interface for a stylized bike exploration game.",
-      "intro": "A stylized HUD concept for a motorcycle exploration game, made in a second-year game design project.",
-      "description": "Explores how navigation and vehicle information appear in a painterly adventure-game world. Visible elements include a circular minimap, speedometer, interaction icons and other motorcycle HUD components.",
+      "summary": "HUD and menu design for Project Framebound, a motorcycle exploration and photography game.",
+      "intro": "The HUD for Project Framebound, a game about riding a motorcycle and photographing the world around you. Made as a second-year game design project.",
+      "description": "The riding HUD stays at the edges of the screen to keep the road clear. A curved compass points to fuel stops and photo spots, with the current objective on a paper note, a round minimap and a dial speedometer. Worn metal, parchment and gear shapes tie it to the bike.\n\nPhoto mode strips all of that away, leaving a framing grid, a zoom slider and a shutter button.\n\nMenus live on an in-game phone. The D-pad brings it up over the handlebars, with maps, profile, photos, missions and settings one step away.",
+      "videos": [
+        {
+          "title": "Phone menu prototype",
+          "caption": "An interactive greybox of the phone menu, showing controller navigation and how the screens connect.",
+          "src": "assets/video/framebound-hud-prototype.mp4",
+          "poster": "assets/images/framebound/prototype-poster.jpg"
+        }
+      ],
+      "documents": [
+        {
+          "title": "UI artbook",
+          "caption": "References, typeface, shape language, the full icon set and both gameplay screens.",
+          "file": "assets/files/framebound-ui-artbook.pdf",
+          "pages": [
+            { "src": "assets/images/framebound/page-1.jpg", "caption": "Cover" },
+            { "src": "assets/images/framebound/page-2.jpg", "caption": "References" },
+            { "src": "assets/images/framebound/page-3.jpg", "caption": "Typeface" },
+            { "src": "assets/images/framebound/page-4.jpg", "caption": "Design guide" },
+            { "src": "assets/images/framebound/page-5.jpg", "caption": "Icons" },
+            { "src": "assets/images/framebound/page-6.jpg", "caption": "Gameplay screen 1: riding" },
+            { "src": "assets/images/framebound/page-7.jpg", "caption": "Gameplay screen 2: photo mode" }
+          ]
+        }
+      ],
       "cover": "assets/images/game-ui.webp",
       "gallery": [
         { "src": "assets/images/game-ui.webp", "caption": "Motorcycle exploration game HUD" }

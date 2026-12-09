@@ -201,7 +201,7 @@
     d.motion = d.motion || { title: "Motion studies.", intro: "" };
     d.animations.forEach((a) => { a.tools = a.tools || []; a.fps = a.fps || 30; });
     d.settings = d.settings || {};
-    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.tools = p.tools || []; });
+    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.videos = p.videos || []; p.documents = p.documents || []; p.tools = p.tools || []; });
   }
 
   /* ---------------- Tabs ---------------- */
@@ -380,9 +380,42 @@
 
   /* ---------------- Project editor ---------------- */
   function newProject() {
-    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], links: [], _new: true };
+    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], videos: [], documents: [], links: [], _new: true };
     S.data.projects.unshift(p); dirty();
     openProject(p, VIEWS._drawProjects);
+  }
+
+  /** List of uploaded media (videos or documents) on a project */
+  function mediaList(arr, blank, addLabel, fileFields) {
+    const wrap = el("div", { class: "gal" });
+    const draw = () => {
+      wrap.innerHTML = "";
+      arr.forEach((m, i) => wrap.append(el("div", { class: "litem" },
+        el("div", { class: "gal" }, field("Title", m, "title"), field("Caption", m, "caption", { textarea: true, rows: 2 }), ...fileFields(m)),
+        el("div", { class: "ctl" },
+          el("button", { class: "ib", "aria-label": "Move up", disabled: i === 0, onclick: () => { move(arr, i, -1); draw(); } }, "↑"),
+          el("button", { class: "ib", "aria-label": "Move down", disabled: i === arr.length - 1, onclick: () => { move(arr, i, 1); draw(); } }, "↓"),
+          el("button", { class: "ib danger", "aria-label": "Remove", onclick: () => { arr.splice(i, 1); dirty(); draw(); } }, "✕")))));
+      wrap.append(el("div", {}, el("button", { class: "btn btn-ghost btn-sm", onclick: () => { arr.push(JSON.parse(JSON.stringify(blank))); dirty(); draw(); } }, "+ " + addLabel)));
+    };
+    draw();
+    return wrap;
+  }
+
+  /** Page images shown in a document's on-page viewer */
+  function pagesEditor(d) {
+    d.pages = d.pages || [];
+    const list = el("div");
+    const draw = () => { list.innerHTML = ""; if (d.pages.length) list.append(listEditor(d.pages, [{ label: "Page image", key: "src" }, { label: "Caption", key: "caption" }], { src: "", caption: "" }, { addLabel: "Add page by path" })); };
+    const up = el("input", { type: "file", accept: "image/*", multiple: true });
+    up.addEventListener("change", async () => {
+      for (const f of [...up.files]) { const path = await addFile(f); if (path) d.pages.push({ src: path, caption: "" }); }
+      up.value = ""; draw();
+    });
+    draw();
+    return el("div", { class: "a-field" }, el("span", {}, "Page images (optional)"), list,
+      el("div", {}, el("span", { class: "btn btn-ghost btn-sm upload" }, "Upload page images…", up)),
+      el("small", {}, "Visitors flip through these on the page. Without them, only the Open PDF button shows."));
   }
 
   function openProject(p, onClose) {
@@ -439,6 +472,12 @@
         field("Intro (big lead text)", p, "intro", { textarea: true, rows: 3 }),
         field("Description", p, "description", { textarea: true, rows: 8, hint: "Empty line = new paragraph." })),
       card("Images", coverPick, el("h3", {}, "Gallery"), galWrap, drop),
+      card("Videos", mediaList(p.videos, { title: "", caption: "", src: "", poster: "" }, "Add video", (m) => [
+        imagePicker("Video file", m, "src", { folder: "assets/video", accept: "video/mp4,video/webm", noPreview: true, hint: "MP4 (H.264), under 50 MB." }),
+        imagePicker("Poster image (optional)", m, "poster", { noPreview: true, clearable: true })])),
+      card("Documents", mediaList(p.documents, { title: "", caption: "", file: "", pages: [] }, "Add document", (m) => [
+        imagePicker("PDF file", m, "file", { folder: "assets/files", accept: "application/pdf", noPreview: true, clearable: true, hint: "Under 20 MB." }),
+        pagesEditor(m)])),
       card("Links (videos, itch.io, ArtStation…)", listEditor(p.links, [{ label: "Label", key: "label", placeholder: "Watch video" }, { label: "URL", key: "url", placeholder: "https://…" }], { label: "", url: "" }, { addLabel: "Add link" })),
     );
 

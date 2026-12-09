@@ -39,6 +39,54 @@
       ${g.caption ? `<figcaption><span class="mono">${String(i + 1).padStart(2, "0")}</span>${esc(g.caption)}</figcaption>` : ""}
     </figure>`).join("");
 
+  /* ---------- Videos ---------- */
+  const videos = (pr.videos || []).filter((v) => v.src);
+  if (videos.length) {
+    const sec = $("#p-videos"); sec.hidden = false;
+    sec.innerHTML = `<div class="container">${videos.map((v) => `
+      <div class="p-media-head reveal"><div><div class="eyebrow mono">Video</div><h2>${esc(v.title || "Video")}</h2></div>${v.caption ? `<p>${esc(v.caption)}</p>` : ""}</div>
+      <div class="p-video reveal"><video controls muted loop playsinline preload="metadata" aria-label="${esc(v.title || pr.title)}" ${v.poster ? `poster="${esc(img(v.poster))}"` : ""} src="${esc(J.media(v.src))}"></video></div>`).join("")}</div>`;
+  }
+
+  /* ---------- Documents (page viewer + PDF) ---------- */
+  const docs = (pr.documents || []).filter((d) => d.file || (d.pages || []).length);
+  if (docs.length) {
+    const sec = $("#p-docs"); sec.hidden = false;
+    sec.innerHTML = `<div class="container">${docs.map((d, di) => {
+      const pages = d.pages || [];
+      const pdf = d.file ? `<a class="btn btn-ghost btn-sm" href="${esc(J.media(d.file))}" target="_blank" rel="noopener">Open PDF ${icon.arrow}</a>` : "";
+      return `<div class="p-media-head reveal"><div><div class="eyebrow mono">Document</div><h2>${esc(d.title || "Document")}</h2></div><div>${d.caption ? `<p>${esc(d.caption)}</p>` : ""}${pdf}</div></div>
+      ${pages.length ? `<div class="book reveal" data-doc="${di}" role="group" aria-label="${esc(d.title || "Document")} pages">
+        <button class="book-stage" type="button" aria-label="Enlarge page" data-cursor="view"><img alt="" decoding="async"></button>
+        <div class="book-bar"><button class="lb-btn" type="button" data-step="-1" aria-label="Previous page">${icon.left}</button>
+          <span class="book-cap" aria-live="polite"></span>
+          <button class="lb-btn" type="button" data-step="1" aria-label="Next page">${icon.right}</button></div>
+        <div class="book-thumbs">${pages.map((g, i) => `<button type="button" data-page="${i}" aria-label="Page ${i + 1}${g.caption ? ": " + esc(g.caption) : ""}"><img src="${esc(img(g.src))}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>
+      </div>` : ""}`;
+    }).join("")}</div>`;
+    sec.querySelectorAll(".book").forEach((book) => {
+      const pages = docs[+book.dataset.doc].pages;
+      const pic = book.querySelector(".book-stage img"), thumbs = book.querySelector(".book-thumbs");
+      let at = 0;
+      const go = (i) => {
+        at = (i + pages.length) % pages.length;
+        pic.src = img(pages[at].src); pic.alt = pages[at].caption || `Page ${at + 1}`;
+        book.querySelector(".book-cap").innerHTML = `<span class="mono accent">${String(at + 1).padStart(2, "0")} / ${String(pages.length).padStart(2, "0")}</span> ${esc(pages[at].caption || "")}`;
+        thumbs.querySelectorAll("button").forEach((b, n) => { b.classList.toggle("on", n === at); b.setAttribute("aria-current", n === at); });
+        const t = thumbs.children[at]; // scroll the strip only, never the page
+        thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: J.reduced ? "auto" : "smooth" });
+      };
+      book.addEventListener("click", (e) => {
+        const step = e.target.closest("[data-step]"), page = e.target.closest("[data-page]");
+        if (step) go(at + +step.dataset.step);
+        else if (page) go(+page.dataset.page);
+        else if (e.target.closest(".book-stage")) open(at, pages, go);
+      });
+      book.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(at - 1); else if (e.key === "ArrowRight") go(at + 1); });
+      go(0);
+    });
+  }
+
   const next = list[(idx + 1) % list.length];
   $("#next").href = "project.html?id=" + encodeURIComponent(next.id);
   $("#next-title").textContent = next.title;
@@ -58,19 +106,22 @@
   /* ---------- Lightbox ---------- */
   const lb = $("#lightbox"), lbImg = $("#lb-img");
   $("#lb-close").innerHTML = icon.close; $("#lb-prev").innerHTML = icon.left; $("#lb-next").innerHTML = icon.right;
-  let cur = 0, lastFocus;
+  let cur = 0, lastFocus, items = gal, onShow = null;
   const show = (i) => {
-    cur = (i + gal.length) % gal.length;
+    cur = (i + items.length) % items.length;
+    const item = items[cur];
     lbImg.style.opacity = 0;
-    const src = img(gal[cur].src);
-    const pre = new Image(); pre.onload = pre.onerror = () => { lbImg.src = src; lbImg.alt = gal[cur].caption || pr.title; lbImg.style.opacity = 1; }; pre.src = src;
-    $("#lb-count").textContent = `${String(cur + 1).padStart(2, "0")} / ${String(gal.length).padStart(2, "0")}`;
-    $("#lb-cap").textContent = gal[cur].caption || "";
+    const src = img(item.src);
+    const pre = new Image(); pre.onload = pre.onerror = () => { if (items[cur] !== item) return; lbImg.src = src; lbImg.alt = item.caption || pr.title; lbImg.style.opacity = 1; }; pre.src = src;
+    $("#lb-count").textContent = `${String(cur + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+    $("#lb-cap").textContent = item.caption || "";
+    if (onShow) onShow(cur);
   };
-  const open = (i) => { lastFocus = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; $("#lb-close").focus(); };
+  const open = (i, set = gal, cb = null) => {
+    items = set; onShow = cb; lastFocus = document.activeElement;
+    $("#lb-prev").hidden = $("#lb-next").hidden = items.length < 2;
+    show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; $("#lb-close").focus(); };
   const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
-  const single = gal.length < 2;
-  $("#lb-prev").hidden = $("#lb-next").hidden = single;
   $("#gallery").addEventListener("click", (e) => { const f = e.target.closest("figure"); if (f) open(+f.dataset.i); });
   $("#lb-close").onclick = close; $("#lb-prev").onclick = () => show(cur - 1); $("#lb-next").onclick = () => show(cur + 1);
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "lb-stage") close(); });
@@ -81,7 +132,7 @@
   let sx = null;
   $("#lb-stage").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
   $("#lb-stage").addEventListener("touchend", (e) => {
-    if (sx == null || single) return; const dx = e.changedTouches[0].clientX - sx;
+    if (sx == null || items.length < 2) return; const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null;
   });
 

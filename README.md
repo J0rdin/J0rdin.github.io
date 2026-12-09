@@ -46,6 +46,7 @@ The admin page is public, but it can only make changes with a GitHub token that 
 **What you can do:**
 - Add, edit, reorder, feature, hide (draft) or delete projects.
 - Add, replace, reorder or hide animation videos (MP4, under 50 MB) on the Animations tab.
+- Add videos and PDF documents to a project (in the project editor).
 - Upload gallery images by drag and drop. They're converted to WebP and resized automatically.
 - Edit your hero, about text, stats, skills, tools, experience, education, social links, categories, accent colour and contact form endpoint.
 - Click **Publish changes** (or press Ctrl+S). Each publish is a git commit, so you can always roll back on GitHub.
@@ -57,7 +58,7 @@ If a token leaks, revoke it on GitHub right away and create a new one.
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 ```
-Then open http://localhost:5500 — or just double-click `index.html`. Locally, images load from the live site, and the admin panel has a "Local preview mode" that downloads `site.js` instead of publishing.
+Then open http://localhost:5500 — or just double-click `index.html`. Locally, the admin panel has a "Local preview mode" that downloads `site.js` instead of publishing.
 
 ## Contact form
 

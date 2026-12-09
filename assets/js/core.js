@@ -1,8 +1,5 @@
 /* Shared helpers: data loading, image paths, escaping, UI effects */
 (function () {
-  const LIVE_ORIGIN = "https://j0rdin.github.io/";
-  const onLiveHost = /github\.io$/.test(location.hostname);
-
   // Base path of the site (works from /, /admin/ etc.)
   const scriptEl = document.currentScript;
   const base = scriptEl ? scriptEl.src.replace(/assets\/js\/core\.js.*$/, "") : "./";
@@ -15,8 +12,7 @@
   J.img = function (p) {
     if (!p) return "";
     if (/^(https?:|data:|blob:)/.test(p)) return p;
-    // On local preview the images live on the deployed site
-    return (onLiveHost ? base : LIVE_ORIGIN) + p.replace(/^\.?\//, "");
+    return base + p.replace(/^\.?\//, "");
   };
 
   /** Resolve a video path (videos are served from this site, also in local preview) */
