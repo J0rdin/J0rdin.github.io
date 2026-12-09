@@ -519,7 +519,7 @@ kbd { font: 500 11px var(--font-mono); padding: 2px 7px; border-radius: 5px; bor
    Project page
    ========================================================================== */
 .p-hero { padding: 140px 0 40px; }
-.back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 40px; transition: color 0.3s, gap 0.4s var(--ease); }
+.back { display: flex; width: fit-content; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 40px; transition: color 0.3s, gap 0.4s var(--ease); }
 .back:hover { color: var(--accent); gap: 12px; }
 .p-title { margin: 14px 0 0; font: 600 clamp(44px, 8vw, 124px)/0.92 var(--font-display); letter-spacing: -0.055em; }
 .p-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -554,7 +554,10 @@ kbd { font: 500 11px var(--font-mono); padding: 2px 7px; border-radius: 5px; bor
 .p-media-head p + .btn { margin-top: 18px; }
 .p-video { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .p-video video { display: block; width: 100%; height: auto; }
-.p-video + .p-media-head, .book + .p-media-head { margin-top: 72px; }
+/* text beside the video on desktop, stacked on smaller screens */
+.p-clip { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.p-clip .p-media-head { grid-template-columns: 1fr; margin: 0; }
+.p-clip + .p-clip, .book + .p-media-head { margin-top: 72px; }
 .book { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
 .book-stage { display: block; width: 100%; padding: 0; aspect-ratio: 16 / 9; background: var(--surface); cursor: zoom-in; }
 .book-stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -566,7 +569,7 @@ kbd { font: 500 11px var(--font-mono); padding: 2px 7px; border-radius: 5px; bor
 .book-thumbs button:hover { opacity: 0.85; }
 .book-thumbs button.on { opacity: 1; border-color: var(--accent); }
 .book-thumbs img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 860px) { .p-media-head { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .p-media-head, .p-clip { grid-template-columns: 1fr; } .p-clip { gap: 28px; } }
 
 /* lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 140; background: rgba(5,5,6,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; grid-template-rows: auto 1fr auto; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }

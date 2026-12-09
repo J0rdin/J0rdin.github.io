@@ -189,7 +189,7 @@ window.SITE_DATA = {
       "featured": false,
       "tools": ["Game UI Design", "HUD Design", "Visual Communication"],
       "summary": "HUD and menu design for Project Framebound, a motorcycle exploration and photography game.",
-      "intro": "The HUD for Project Framebound, a game about riding a motorcycle and photographing the world around you. Made as a second-year game design project.",
+      "intro": "The HUD for Project Framebound, a game about riding a motorcycle and photographing the world around you. Made as a third-year game design project.",
       "description": "The riding HUD stays at the edges of the screen to keep the road clear. A curved compass points to fuel stops and photo spots, with the current objective on a paper note, a round minimap and a dial speedometer. Worn metal, parchment and gear shapes tie it to the bike.\n\nPhoto mode strips all of that away, leaving a framing grid, a zoom slider and a shutter button.\n\nMenus live on an in-game phone. The D-pad brings it up over the handlebars, with maps, profile, photos, missions and settings one step away.",
       "videos": [
         {

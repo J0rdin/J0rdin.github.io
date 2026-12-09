@@ -44,8 +44,8 @@
   if (videos.length) {
     const sec = $("#p-videos"); sec.hidden = false;
     sec.innerHTML = `<div class="container">${videos.map((v) => `
-      <div class="p-media-head reveal"><div><div class="eyebrow mono">Video</div><h2>${esc(v.title || "Video")}</h2></div>${v.caption ? `<p>${esc(v.caption)}</p>` : ""}</div>
-      <div class="p-video reveal"><video controls muted loop playsinline preload="metadata" aria-label="${esc(v.title || pr.title)}" ${v.poster ? `poster="${esc(img(v.poster))}"` : ""} src="${esc(J.media(v.src))}"></video></div>`).join("")}</div>`;
+      <div class="p-clip"><div class="p-media-head reveal"><div><div class="eyebrow mono">Video</div><h2>${esc(v.title || "Video")}</h2></div>${v.caption ? `<p>${esc(v.caption)}</p>` : ""}</div>
+      <div class="p-video reveal"><video controls muted loop playsinline preload="metadata" aria-label="${esc(v.title || pr.title)}" ${v.poster ? `poster="${esc(img(v.poster))}"` : ""} src="${esc(J.media(v.src))}"></video></div></div>`).join("")}</div>`;
   }
 
   /* ---------- Documents (page viewer + PDF) ---------- */
