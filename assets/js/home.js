@@ -31,7 +31,10 @@
   /* ---------- About ---------- */
   $("#about-title").innerHTML = esc(p.aboutTitle || "").replace(/(\S+)$/, "<em>$1</em>");
   $("#about-text").innerHTML = J.paras(p.about) + (p.resume ? `<a class="btn btn-ghost" href="${esc(img(p.resume))}" target="_blank" rel="noopener" data-magnetic>Download résumé ${icon.arrow}</a>` : "");
-  $("#stats").innerHTML = data.stats.map((s, i) => `<div class="stat reveal" style="--d:${i * 0.08}s"><b data-count="${esc(s.value)}">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+  // "auto" counts the visible projects, so the number never goes stale
+  const shown = String(data.projects.filter((x) => !x.hidden).length).padStart(2, "0");
+  const statValue = (v) => (String(v).trim().toLowerCase() === "auto" ? shown : v);
+  $("#stats").innerHTML = data.stats.map((s, i) => `<div class="stat reveal" style="--d:${i * 0.08}s"><b data-count="${esc(statValue(s.value))}">${esc(statValue(s.value))}</b><span>${esc(s.label)}</span></div>`).join("");
 
   /* ---------- Work ---------- */
   const projects = data.projects.filter((x) => !x.hidden);

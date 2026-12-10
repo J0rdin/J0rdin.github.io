@@ -19,7 +19,7 @@ window.SITE_DATA = {
     ]
   },
   "stats": [
-    { "value": "09", "label": "Projects showcased" },
+    { "value": "auto", "label": "Projects showcased" },
     { "value": "3D+2D", "label": "Art & design disciplines" },
     { "value": "2027", "label": "Expected graduation" },
     { "value": "∞", "label": "Ideas to build" }
@@ -100,6 +100,104 @@ window.SITE_DATA = {
         { "src": "assets/images/impale-01.webp", "caption": "Floating platform environment" },
         { "src": "assets/images/impale-02.webp", "caption": "Low-angle gameplay environment" },
         { "src": "assets/images/impale-03.webp", "caption": "Level composition and obstacle layout" }
+      ],
+      "links": []
+    },
+    {
+      "id": "zepto-clash",
+      "title": "Zepto Clash",
+      "category": "game-design",
+      "type": "Mobile Game Design / Development",
+      "year": "2026",
+      "role": "Game design & development",
+      "featured": false,
+      "tools": [
+        "Unity 6",
+        "C#",
+        "Game Design"
+      ],
+      "summary": "What if Zepto made a game for Christmas? A 30-second mobile arcade game about delivering presents by cannon.",
+      "intro": "What if Zepto made a game for Christmas? Zepto Clash is a third-year concept project: a quick festive minigame imagined for the delivery app.",
+      "description": "You have 30 seconds and a cannon full of presents. Slide it left and right, pull back to aim, and land as many presents as you can in the chimneys of a snowy village. Masked burglars pop up in front of the houses to complicate the shot.\n\nIt is a 2D landscape game for mobile, built in Unity 6. Movement sits under the left thumb and aiming under the right, which leaves the middle of the screen clear. The purple night sky sets the mood, while the red, green and gold controls stand out against it.\n\nThis is a student concept and is not affiliated with Zepto.",
+      "journey": [
+        {
+          "title": "The brief",
+          "text": "It began on one notebook page: the app is Zepto, the holiday is Christmas, and the goal is a minigame to mark the occasion. I listed what Christmas means: bringing joy, the birth of Jesus and the significance of the star.",
+          "outcome": "",
+          "image": "assets/images/zepto-clash/notes-brief.jpg"
+        },
+        {
+          "title": "Idea 1: Follow the Star",
+          "text": "The player follows the star along a path and has to reach the end with enough coins. I sketched two versions of the screen, then dropped the idea because the risk and the reward didn't match.",
+          "outcome": "Cancelled",
+          "image": "assets/images/zepto-clash/notes-follow-the-star.jpg"
+        },
+        {
+          "title": "Idea 2: Create the Crib",
+          "text": "Players collect a crib, a tree and decorations, arrange them on a tiled floor and earn discount coupons. The reward suited a shopping app, but how players would collect the items was never solved.",
+          "outcome": "Not taken further",
+          "image": "assets/images/zepto-clash/notes-crib-room.jpg"
+        },
+        {
+          "title": "One quick action",
+          "text": "The final concept kept the brief and replaced the journey and the decorating with a single action: shooting presents. The countdown puts a cost on every shot and each hit pays out at once. There is nothing to collect before play starts.",
+          "outcome": "Built in Unity 6",
+          "image": "assets/images/zepto-clash/game-start.jpg"
+        },
+        {
+          "title": "Adding the polish",
+          "text": "With the game working, the last pass was about feel: falling snow, glowing lights, trails behind the presents, and confetti and floating points on a hit. Before is on the left, after is on the right.",
+          "outcome": "Final version",
+          "image": "assets/images/zepto-clash/polish-before-after.jpg"
+        }
+      ],
+      "documents": [
+        {
+          "title": "From first idea to final game",
+          "caption": "The full development document, with the notebook pages, the concept comparison and the gameplay loop.",
+          "file": "assets/files/zepto-clash-development.pdf",
+          "pages": [
+            {
+              "src": "assets/images/zepto-clash/page-1.jpg",
+              "caption": "Overview and brief"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-2.jpg",
+              "caption": "The brief and idea 1"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-3.jpg",
+              "caption": "Follow the Star and idea 2"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-4.jpg",
+              "caption": "Create the Crib"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-5.jpg",
+              "caption": "How the concept changed"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-6.jpg",
+              "caption": "The final game"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-7.jpg",
+              "caption": "Visual design and details"
+            }
+          ]
+        }
+      ],
+      "cover": "assets/images/zepto-clash/cover.jpg",
+      "gallery": [
+        {
+          "src": "assets/images/zepto-clash/game-burglars.jpg",
+          "caption": "Burglars appear in front of the houses"
+        },
+        {
+          "src": "assets/images/zepto-clash/game-start.jpg",
+          "caption": "The start of a round"
+        }
       ],
       "links": []
     },

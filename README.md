@@ -46,7 +46,7 @@ The admin page is public, but it can only make changes with a GitHub token that 
 **What you can do:**
 - Add, edit, reorder, feature, hide (draft) or delete projects.
 - Add, replace, reorder or hide animation videos (MP4, under 50 MB) on the Animations tab.
-- Add playable prototypes, videos and PDF documents to a project (in the project editor). Prototypes are web pages, such as the ones in `prototypes/`; Adobe XD files have to be converted first.
+- Add a development journey, playable prototypes, videos and PDF documents to a project (in the project editor). Prototypes are web pages, such as the ones in `prototypes/`; Adobe XD files have to be converted first.
 - Upload gallery images by drag and drop. They're converted to WebP and resized automatically.
 - Edit your hero, about text, stats, skills, tools, experience, education, social links, categories, accent colour and contact form endpoint.
 - Click **Publish changes** (or press Ctrl+S). Each publish is a git commit, so you can always roll back on GitHub.

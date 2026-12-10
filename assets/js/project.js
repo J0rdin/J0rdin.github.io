@@ -39,6 +39,22 @@
       ${g.caption ? `<figcaption><span class="mono">${String(i + 1).padStart(2, "0")}</span>${esc(g.caption)}</figcaption>` : ""}
     </figure>`).join("");
 
+  /* ---------- Development journey ---------- */
+  const journey = (pr.journey || []).filter((s) => s.title || s.text);
+  if (journey.length) {
+    const sec = $("#p-journey"); sec.hidden = false;
+    const shots = journey.filter((s) => s.image).map((s) => ({ src: s.image, caption: s.title }));
+    let n = 0;
+    sec.innerHTML = `<div class="container">
+      <div class="p-media-head reveal"><div><div class="eyebrow mono">Process</div><h2>The journey</h2></div></div>
+      <ol class="journey">${journey.map((s, i) => `
+        <li class="reveal"><span class="mono accent">${String(i + 1).padStart(2, "0")}</span>
+          <div class="j-text"><h3>${esc(s.title)}</h3>${s.outcome ? `<span class="j-tag mono">${esc(s.outcome)}</span>` : ""}${J.paras(s.text)}</div>
+          ${s.image ? `<button class="j-shot" type="button" data-shot="${n++}" data-cursor="view" aria-label="Enlarge image: ${esc(s.title)}"><img src="${esc(img(s.image))}" alt="${esc(s.title)}" loading="lazy" decoding="async"></button>` : ""}
+        </li>`).join("")}</ol></div>`;
+    sec.addEventListener("click", (e) => { const b = e.target.closest("[data-shot]"); if (b) open(+b.dataset.shot, shots); });
+  }
+
   /* ---------- Playable prototypes ---------- */
   const playables = (pr.playables || []).filter((v) => v.src);
   if (playables.length) {
@@ -92,6 +108,8 @@
         else if (e.target.closest(".book-stage")) open(at, pages, go);
       });
       book.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(at - 1); else if (e.key === "ArrowRight") go(at + 1); });
+      // Portrait pages (A4) get a taller viewer
+      pic.addEventListener("load", () => book.classList.toggle("tall", pic.naturalHeight > pic.naturalWidth));
       go(0);
     });
   }

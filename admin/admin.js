@@ -201,7 +201,7 @@
     d.motion = d.motion || { title: "Motion studies.", intro: "" };
     d.animations.forEach((a) => { a.tools = a.tools || []; a.fps = a.fps || 30; });
     d.settings = d.settings || {};
-    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.playables = p.playables || []; p.videos = p.videos || []; p.documents = p.documents || []; p.tools = p.tools || []; });
+    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.journey = p.journey || []; p.playables = p.playables || []; p.videos = p.videos || []; p.documents = p.documents || []; p.tools = p.tools || []; });
   }
 
   /* ---------------- Tabs ---------------- */
@@ -327,7 +327,7 @@
     },
 
     about(panel) {
-      panel.append(card("Stats under the About section", el("p", { class: "hint" }, "Numbers (e.g. 09) animate when scrolled into view. Four items look best."),
+      panel.append(card("Stats under the About section", el("p", { class: "hint" }, "Type auto as the value to always show your current number of visible projects. Other numbers (e.g. 09) animate when scrolled into view. Four items look best."),
         listEditor(S.data.stats, [{ label: "Value", key: "value" }, { label: "Label", key: "label" }], { value: "", label: "" }, { addLabel: "Add stat" })));
     },
 
@@ -380,18 +380,18 @@
 
   /* ---------------- Project editor ---------------- */
   function newProject() {
-    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], playables: [], videos: [], documents: [], links: [], _new: true };
+    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], journey: [], playables: [], videos: [], documents: [], links: [], _new: true };
     S.data.projects.unshift(p); dirty();
     openProject(p, VIEWS._drawProjects);
   }
 
   /** List of uploaded media (videos or documents) on a project */
-  function mediaList(arr, blank, addLabel, fileFields) {
+  function mediaList(arr, blank, addLabel, fileFields, textKey = "caption") {
     const wrap = el("div", { class: "gal" });
     const draw = () => {
       wrap.innerHTML = "";
       arr.forEach((m, i) => wrap.append(el("div", { class: "litem" },
-        el("div", { class: "gal" }, field("Title", m, "title"), field("Caption", m, "caption", { textarea: true, rows: 2 }), ...fileFields(m)),
+        el("div", { class: "gal" }, field("Title", m, "title"), field(textKey === "text" ? "Text" : "Caption", m, textKey, { textarea: true, rows: textKey === "text" ? 4 : 2 }), ...fileFields(m)),
         el("div", { class: "ctl" },
           el("button", { class: "ib", "aria-label": "Move up", disabled: i === 0, onclick: () => { move(arr, i, -1); draw(); } }, "↑"),
           el("button", { class: "ib", "aria-label": "Move down", disabled: i === arr.length - 1, onclick: () => { move(arr, i, 1); draw(); } }, "↓"),
@@ -472,6 +472,9 @@
         field("Intro (big lead text)", p, "intro", { textarea: true, rows: 3 }),
         field("Description", p, "description", { textarea: true, rows: 8, hint: "Empty line = new paragraph." })),
       card("Images", coverPick, el("h3", {}, "Gallery"), galWrap, drop),
+      card("Development journey", mediaList(p.journey, { title: "", text: "", outcome: "", image: "" }, "Add step", (m) => [
+        field("Outcome tag (optional)", m, "outcome", { placeholder: "Cancelled" }),
+        imagePicker("Image (optional)", m, "image", { noPreview: true, clearable: true })], "text")),
       card("Playable prototypes", mediaList(p.playables, { title: "", caption: "", src: "" }, "Add prototype", (m) => [
         field("Web page to embed", m, "src", { placeholder: "https://… or prototypes/name/index.html" })])),
       card("Videos", mediaList(p.videos, { title: "", caption: "", src: "", poster: "" }, "Add video", (m) => [
