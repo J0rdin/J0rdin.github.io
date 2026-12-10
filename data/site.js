@@ -104,6 +104,160 @@ window.SITE_DATA = {
       "links": []
     },
     {
+      "id": "drumstrike",
+      "title": "DrumStrike",
+      "category": "game-design",
+      "type": "VR Game Design / Development",
+      "year": "2026",
+      "role": "Team project",
+      "featured": true,
+      "tools": [
+        "Unreal Engine 5.6",
+        "Blueprints",
+        "VR"
+      ],
+      "summary": "A VR rhythm game where you defeat a giant oni by playing taiko drums in time.",
+      "intro": "A VR rhythm game with one big boss fight. Your controllers become drumsticks, and five taiko drums are the only weapon against a giant oni.",
+      "description": "Glowing notes fly towards five taiko drums on a 100 BPM beat, and each one has to be struck as it lands. Perfect and good hits damage the oni and build a combo, while the oni strikes back every 8 seconds. Players have to keep the rhythm going for about 110 hits to win.\n\nThere are no buttons to learn. Players swing the controllers like real drumsticks, and even the menu is played on the drums. Freestyle mode removes the boss so players can record their own beat, loop it and play along.\n\nThe fight takes place on a stone arena above a red sea, framed by a torii gate. The scene is red and black, while the drums, sticks and notes stay pale and bright so the things players need to hit stand out.",
+      "videos": [
+        {
+          "title": "Trailer",
+          "caption": "The DrumStrike trailer. Contains flashing lights.",
+          "src": "assets/video/drumstrike-trailer.mp4",
+          "poster": "assets/images/drumstrike/key-art.jpg"
+        },
+        {
+          "title": "Boss fight",
+          "caption": "A full fight against the oni, from the menu to victory.",
+          "src": "assets/video/drumstrike-boss-fight.mp4",
+          "poster": "assets/images/drumstrike/poster-boss-fight.jpg"
+        },
+        {
+          "title": "Freestyle and menu",
+          "caption": "Recording a beat in Freestyle, and the drum menu.",
+          "src": "assets/video/drumstrike-freestyle.mp4",
+          "poster": "assets/images/drumstrike/poster-freestyle.jpg"
+        }
+      ],
+      "journey": [
+        {
+          "title": "The objective",
+          "text": "The brief was an AR or VR game with at least 10 minutes of gameplay, where the player moves around, interacts with objects and does something unique.",
+          "outcome": "",
+          "image": "assets/images/drumstrike/notes-objective.jpg"
+        },
+        {
+          "title": "Eight ideas on paper",
+          "text": "Paintball with glowing paint, an enemy you can only see through a prism, a pirate steering past obstacles, and a horror game where you guide someone else through a bodycam. The closest to the final game was Hyper Jam, where blocks fly at the player while music plays. A church project got as far as a modelled building in Unreal.",
+          "outcome": "Not built",
+          "image": "assets/images/drumstrike/notes-hyper-jam.jpg"
+        },
+        {
+          "title": "Taiko Boss",
+          "text": "The final idea was the simplest to explain: face a giant boss and play drums in rhythm to damage it. We built it one piece at a time, from drumsticks that only respond to a real swing to notes, timing, health, the menu and music. The first playable version had the full fight, with a dark sphere floating over the sea as the boss.",
+          "outcome": "First playable version",
+          "image": "assets/images/drumstrike/first-playable.jpg"
+        },
+        {
+          "title": "Bringing in the oni",
+          "text": "The sphere became the oni, with its own idle movement, breathing and a roar when it attacks.",
+          "outcome": "",
+          "image": "assets/images/drumstrike/oni-first.jpg"
+        },
+        {
+          "title": "Balancing the fight",
+          "text": "At first 15 hits were enough to win, so a fight could end within seconds. The final oni takes 110 hits and strikes back every 8 seconds, so players have to hold the rhythm. Simple placeholder shapes made way for a stylised gate, lanterns and a harbour, and Freestyle mode was added.",
+          "outcome": "Final version",
+          "image": "assets/images/drumstrike/final-fight.jpg"
+        }
+      ],
+      "documents": [
+        {
+          "title": "From first idea to final game",
+          "caption": "The full development document, with all nine notebook ideas, the first and final versions, scoring and visual design.",
+          "file": "assets/files/drumstrike-development.pdf",
+          "pages": [
+            {
+              "src": "assets/images/drumstrike/page-1.jpg",
+              "caption": "Overview and objective"
+            },
+            {
+              "src": "assets/images/drumstrike/page-2.jpg",
+              "caption": "The first notebook page"
+            },
+            {
+              "src": "assets/images/drumstrike/page-3.jpg",
+              "caption": "Paintball, extraction shooter and prism"
+            },
+            {
+              "src": "assets/images/drumstrike/page-4.jpg",
+              "caption": "Hyper Jam"
+            },
+            {
+              "src": "assets/images/drumstrike/page-5.jpg",
+              "caption": "Follow the Voice and Parish Clerk"
+            },
+            {
+              "src": "assets/images/drumstrike/page-6.jpg",
+              "caption": "Horror Bodycam"
+            },
+            {
+              "src": "assets/images/drumstrike/page-7.jpg",
+              "caption": "Captain of the Sea and the final idea"
+            },
+            {
+              "src": "assets/images/drumstrike/page-8.jpg",
+              "caption": "Against the objective"
+            },
+            {
+              "src": "assets/images/drumstrike/page-9.jpg",
+              "caption": "From first build to final version"
+            },
+            {
+              "src": "assets/images/drumstrike/page-10.jpg",
+              "caption": "First and final versions compared"
+            },
+            {
+              "src": "assets/images/drumstrike/page-11.jpg",
+              "caption": "The final game"
+            },
+            {
+              "src": "assets/images/drumstrike/page-12.jpg",
+              "caption": "Scoring and Freestyle"
+            },
+            {
+              "src": "assets/images/drumstrike/page-13.jpg",
+              "caption": "Controls and screen"
+            },
+            {
+              "src": "assets/images/drumstrike/page-14.jpg",
+              "caption": "Visual design and details"
+            }
+          ]
+        }
+      ],
+      "cover": "assets/images/drumstrike/key-art.jpg",
+      "gallery": [
+        {
+          "src": "assets/images/drumstrike/final-fight.jpg",
+          "caption": "Five hits in a row, with the next note on its way"
+        },
+        {
+          "src": "assets/images/drumstrike/oni-hit.jpg",
+          "caption": "The oni flashes when a hit lands"
+        },
+        {
+          "src": "assets/images/drumstrike/menu.jpg",
+          "caption": "The menu, where every option is a drum"
+        },
+        {
+          "src": "assets/images/drumstrike/freestyle.jpg",
+          "caption": "Recording a beat in Freestyle"
+        }
+      ],
+      "links": []
+    },
+    {
       "id": "zepto-clash",
       "title": "Zepto Clash",
       "category": "game-design",
