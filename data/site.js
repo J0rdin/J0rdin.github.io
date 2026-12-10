@@ -116,9 +116,9 @@ window.SITE_DATA = {
         "C#",
         "Game Design"
       ],
-      "summary": "What if Zepto made a game for Christmas? A 30-second mobile arcade game about delivering presents by cannon.",
+      "summary": "What if Zepto made a game for Christmas? A 30-second mobile arcade game about racing presents to the right chimney.",
       "intro": "What if Zepto made a game for Christmas? Zepto Clash is a third-year concept project: a quick festive minigame imagined for the delivery app.",
-      "description": "You have 30 seconds and a cannon full of presents. Slide it left and right, pull back to aim, and land as many presents as you can in the chimneys of a snowy village. Masked burglars pop up in front of the houses to complicate the shot.\n\nIt is a 2D landscape game for mobile, built in Unity 6. Movement sits under the left thumb and aiming under the right, which leaves the middle of the screen clear. The purple night sky sets the mood, while the red, green and gold controls stand out against it.\n\nThis is a student concept and is not affiliated with Zepto.",
+      "description": "You have 30 seconds and a cannon full of presents. Slide under a lit house, tap to fire straight up the chimney, then race to the next one, because each house goes dark for a moment after a delivery. Hits in a row build a streak worth up to five times the points.\n\nExpress orders ring a house in gold and pay triple points and extra time if you get there quickly. Burglars pop up in front of the houses, and any present that hits one costs 200 points and your streak.\n\nIt is a 2D landscape game for mobile, built in Unity 6. Movement sits under the left thumb and shooting under the right. The purple night sky sets the mood, while the red, green and gold controls stand out against it.\n\nThis is a student concept and is not affiliated with Zepto.",
       "journey": [
         {
           "title": "The brief",
@@ -140,21 +140,27 @@ window.SITE_DATA = {
         },
         {
           "title": "One quick action",
-          "text": "The final concept kept the brief and replaced the journey and the decorating with a single action: shooting presents. The countdown puts a cost on every shot and each hit pays out at once. There is nothing to collect before play starts.",
-          "outcome": "Built in Unity 6",
+          "text": "The next concept kept the brief and replaced the journey and the decorating with a single action: shooting presents. In the first build, players dragged a crosshair to aim in any direction. The countdown put a cost on every shot and each hit paid out at once.",
+          "outcome": "First playable version",
           "image": "assets/images/zepto-clash/game-start.jpg"
         },
         {
           "title": "Adding the polish",
-          "text": "With the game working, the last pass was about feel: falling snow, glowing lights, trails behind the presents, and confetti and floating points on a hit. Before is on the left, after is on the right.",
-          "outcome": "Final version",
+          "text": "With the game working, the next pass was about feel: falling snow, glowing lights, trails behind the presents, and confetti and floating points on a hit. Before is on the left, after is on the right.",
+          "outcome": "Effects pass",
           "image": "assets/images/zepto-clash/polish-before-after.jpg"
+        },
+        {
+          "title": "A reason to move",
+          "text": "The first build had one big weakness: players could hit every house from a single spot. So I took aiming away. The cannon now shoots only straight up and houses go dark after a delivery, which makes movement the heart of the game. Streaks, express orders and a saved best score give players more to chase.\n\nIn automated test rounds, staying under one house averaged about 2,800 points. Moving between houses and avoiding burglars averaged about 12,500.",
+          "outcome": "Final version",
+          "image": "assets/images/zepto-clash/final-mid-round.jpg"
         }
       ],
       "documents": [
         {
           "title": "From first idea to final game",
-          "caption": "The full development document, with the notebook pages, the concept comparison and the gameplay loop.",
+          "caption": "The full development document, with the notebook pages, the concept comparison, the first and final versions, and the scoring rules.",
           "file": "assets/files/zepto-clash-development.pdf",
           "pages": [
             {
@@ -179,10 +185,18 @@ window.SITE_DATA = {
             },
             {
               "src": "assets/images/zepto-clash/page-6.jpg",
-              "caption": "The final game"
+              "caption": "From first build to final version"
             },
             {
               "src": "assets/images/zepto-clash/page-7.jpg",
+              "caption": "First and final versions compared"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-8.jpg",
+              "caption": "Gameplay loop and scoring"
+            },
+            {
+              "src": "assets/images/zepto-clash/page-9.jpg",
               "caption": "Visual design and details"
             }
           ]
@@ -191,11 +205,11 @@ window.SITE_DATA = {
       "cover": "assets/images/zepto-clash/cover.jpg",
       "gallery": [
         {
-          "src": "assets/images/zepto-clash/game-burglars.jpg",
-          "caption": "Burglars appear in front of the houses"
+          "src": "assets/images/zepto-clash/final-mid-round.jpg",
+          "caption": "Mid-round: a dark house, a burglar and an express order"
         },
         {
-          "src": "assets/images/zepto-clash/game-start.jpg",
+          "src": "assets/images/zepto-clash/final-start.jpg",
           "caption": "The start of a round"
         }
       ],
