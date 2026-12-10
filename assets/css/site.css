@@ -552,6 +552,11 @@ kbd { font: 500 11px var(--font-mono); padding: 2px 7px; border-radius: 5px; bor
 .p-media-head h2 { margin: 0; font: 600 clamp(30px, 4vw, 56px)/1 var(--font-display); letter-spacing: -0.04em; }
 .p-media-head p { margin: 0; color: var(--muted); }
 .p-media-head p + .btn { margin-top: 18px; }
+.p-play { container-type: inline-size; max-width: 1080px; margin-inline: auto; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.p-play iframe { display: block; width: 100%; height: calc(56.25cqw + 76px); border: 0; } /* 16:9 screen + control bar */
+@container (max-width: 640px) { .p-play iframe { height: calc(90cqw + 190px); } }
+.p-play + .p-media-head { margin-top: 72px; }
+body:has(.p-play iframe:hover) :is(.cursor, .cursor-dot) { opacity: 0; }
 .p-video { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .p-video video { display: block; width: 100%; height: auto; }
 /* text beside the video on desktop, stacked on smaller screens */

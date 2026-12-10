@@ -201,7 +201,7 @@
     d.motion = d.motion || { title: "Motion studies.", intro: "" };
     d.animations.forEach((a) => { a.tools = a.tools || []; a.fps = a.fps || 30; });
     d.settings = d.settings || {};
-    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.videos = p.videos || []; p.documents = p.documents || []; p.tools = p.tools || []; });
+    d.projects.forEach((p) => { p.gallery = p.gallery || []; p.links = p.links || []; p.playables = p.playables || []; p.videos = p.videos || []; p.documents = p.documents || []; p.tools = p.tools || []; });
   }
 
   /* ---------------- Tabs ---------------- */
@@ -380,7 +380,7 @@
 
   /* ---------------- Project editor ---------------- */
   function newProject() {
-    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], videos: [], documents: [], links: [], _new: true };
+    const p = { id: "", title: "", category: (S.data.categories[0] || {}).id || "", type: "", year: String(new Date().getFullYear()), role: "", featured: false, hidden: true, tools: [], summary: "", intro: "", description: "", cover: "", gallery: [], playables: [], videos: [], documents: [], links: [], _new: true };
     S.data.projects.unshift(p); dirty();
     openProject(p, VIEWS._drawProjects);
   }
@@ -472,6 +472,8 @@
         field("Intro (big lead text)", p, "intro", { textarea: true, rows: 3 }),
         field("Description", p, "description", { textarea: true, rows: 8, hint: "Empty line = new paragraph." })),
       card("Images", coverPick, el("h3", {}, "Gallery"), galWrap, drop),
+      card("Playable prototypes", mediaList(p.playables, { title: "", caption: "", src: "" }, "Add prototype", (m) => [
+        field("Web page to embed", m, "src", { placeholder: "https://… or prototypes/name/index.html" })])),
       card("Videos", mediaList(p.videos, { title: "", caption: "", src: "", poster: "" }, "Add video", (m) => [
         imagePicker("Video file", m, "src", { folder: "assets/video", accept: "video/mp4,video/webm", noPreview: true, hint: "MP4 (H.264), under 50 MB." }),
         imagePicker("Poster image (optional)", m, "poster", { noPreview: true, clearable: true })])),

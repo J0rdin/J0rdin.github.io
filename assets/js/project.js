@@ -39,6 +39,15 @@
       ${g.caption ? `<figcaption><span class="mono">${String(i + 1).padStart(2, "0")}</span>${esc(g.caption)}</figcaption>` : ""}
     </figure>`).join("");
 
+  /* ---------- Playable prototypes ---------- */
+  const playables = (pr.playables || []).filter((v) => v.src);
+  if (playables.length) {
+    const sec = $("#p-play"); sec.hidden = false;
+    sec.innerHTML = `<div class="container">${playables.map((v) => `
+      <div class="p-media-head reveal"><div><div class="eyebrow mono">Playable</div><h2>${esc(v.title || "Prototype")}</h2></div>${v.caption ? `<p>${esc(v.caption)}</p>` : ""}</div>
+      <div class="p-play reveal"><iframe src="${esc(J.media(v.src))}" title="${esc(v.title || pr.title)}" loading="lazy" allow="fullscreen; gamepad"></iframe></div>`).join("")}</div>`;
+  }
+
   /* ---------- Videos ---------- */
   const videos = (pr.videos || []).filter((v) => v.src);
   if (videos.length) {
